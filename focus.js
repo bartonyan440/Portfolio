@@ -55,3 +55,15 @@ function animateLens(){
 video.addEventListener('playing',animateLens);
 video.addEventListener('seeked',drawLens);
 reduce.addEventListener('change',drawLens);
+
+// Topic links also work when opened from a bookmark.
+function showQuestion(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item?.tagName==='DETAILS') item.open=true;
+}
+document.querySelectorAll('.paths a').forEach(link=>link.addEventListener('click',()=>{
+ const item=document.getElementById(link.hash.slice(1));
+ if(item?.tagName==='DETAILS')item.open=true;
+}));
+window.addEventListener('hashchange',showQuestion);
+showQuestion();
