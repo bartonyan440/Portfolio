@@ -8,3 +8,9 @@ Open index.html in a browser to preview the site. No build step or dependencies 
 - Keep the silent film at assets/quay.mp4 and the matching poster at assets/bridge.jpg. Adjust the lens timing if the footage changes.
 
 Use the repository root as the Vercel project directory and main as the production branch. Test on mobile and desktop before publishing changes. Keep private material out of this directory because site assets are public.
+
+## Live site
+
+[Visit the homepage](https://barton-optometry.vercel.app/) or [preview the portrait](https://barton-optometry.vercel.app/#about). The uncropped portrait is assets/barton.png. Update the image dimensions and alternative text in index.html if you replace it.
+
+Vercel monitors main for production updates. Check the [deployments dashboard](https://vercel.com/barton/barton-optometry/deployments) after pushing changes.
