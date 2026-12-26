@@ -150,3 +150,22 @@ h2{font-size:clamp(36px,9vw,54px)}
 header .btn{gap:5px;font-size:13px}
 }
 @media(max-width:365px){.intro .btn,.intro .line{font-size:13px}.intro .btn{margin-right:6px;padding:9px}.btn{font-size:14px;padding-inline:16px}}
+
+/* Direct links double as scan targets. Keep the four-module white border. */
+.hero{row-gap:26px;grid-template-areas:"intro portrait" "codes portrait"}
+.intro{grid-area:intro;align-self:end}
+.photo{grid-area:portrait}
+.social{grid-area:codes;display:flex;align-self:start;gap:20px}
+.social a{display:grid;justify-items:center;gap:6px;color:var(--social)}
+.social img{width:148px;max-width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 8px #1b16240a}
+.social span{font:700 15px/1.4 Instrument,Arial,sans-serif}
+.social a:hover span,.social a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.social img{width:111px}}
+@media(max-width:760px){
+.hero{display:flex;flex-direction:column;gap:30px}
+.intro{align-self:stretch}
+.photo{order:2;margin:8px auto 0}
+.social{order:3;justify-content:center;align-self:stretch;gap:16px}
+.social img{width:min(36vw,148px)}
+.social span{font-size:14px}
+}
