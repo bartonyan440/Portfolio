@@ -1,6 +1,6 @@
 :root{
- --ink:#103945; --leaf:#016760; --paper:#eaf6f7; --sun:#f4bc79;
- --rule:#10394530; --pad:max(7vw,(100vw - 1280px)/2);
+ --ink:#113f36; --leaf:#126049; --paper:#eaf5ef; --sun:#f4bc79;
+ --rule:#113f3630; --pad:max(7vw,(100vw - 1280px)/2);
 }
 *{box-sizing:border-box}
 body,figure,h1,h2,p{margin:0}
@@ -11,14 +11,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cb
 .skip{position:absolute;left:-200vw}.skip:focus{left:5px;background:white;z-index:9}
 header,nav,.brand,.btn,.line,footer,figcaption,summary,.label{display:flex;align-items:center}
 header,footer{padding:0 var(--pad);justify-content:space-between}
-header{height:96px;border-bottom:1px solid var(--rule)}
+header{height:90px}
 .brand,footer{font:32px Georgia,serif;letter-spacing:-1.6px}
 .brand{gap:10px}.brand small,footer span{font-size:15px;letter-spacing:2px}
 nav{gap:3vw;font-size:15px}
 .btn,.line{display:inline-flex;gap:22px;font-weight:500;font-size:15px}
 .btn{background:var(--ink);color:white;border-radius:40px;padding:13px 23px;transition:background .25s}
 .btn:hover{background:var(--leaf)}
-span{font:20px Arial}
+
 nav a:hover,button:hover,.phone:hover{text-decoration:underline;text-underline-offset:5px}
 .spread{display:grid;padding:0 var(--pad);}
 .label{font-size:18px;font-weight:500;gap:12px}
@@ -65,36 +65,39 @@ header,.hero,#story{background:var(--paper)}
 nav,.btn,.line,summary{font-weight:600}
 .btn{gap:12px;background:var(--leaf)}
 .btn:hover{background:var(--ink)}
-.hero{display:grid;grid-template-columns:51% 43%;grid-template-areas:"intro photo" "links photo";gap:32px 6%;padding:clamp(42px,5vw,86px) var(--pad);align-items:center}
+.hero{display:grid;grid-template-columns:51% 43%;grid-template-areas:"intro photo" "links photo";gap:26px 6%;padding:clamp(40px,3.6vw,64px) var(--pad) clamp(48px,4.53vw,76px);align-items:center}
 .intro{grid-area:intro;align-self:end}
-h1{font-size:min(6.55vw,98px);line-height:1.04;margin-bottom:.32em;letter-spacing:-.05em}
-.intro p{font-size:clamp(18px,1.52vw,23px);max-width:42ch;margin-bottom:.9em}
+h1{font-size:min(6.40625vw,98px);line-height:1.04;margin-bottom:.49em;letter-spacing:-.05em}
+.intro p{font-size:clamp(18px,1.52vw,23px);max-width:41ch;margin-bottom:.9em}
 .intro p a{font-weight:600;text-decoration:underline;text-decoration-color:var(--leaf);text-underline-offset:4px}
 .intro .btn{margin:6px 22px 0 0}
-.photo{grid-area:photo;position:relative;padding:7%;color:var(--leaf)}
-.portrait{border-radius:50%;overflow:hidden;aspect-ratio:1}
-.portrait img{height:100%;object-fit:cover;object-position:50% 26%}
-.dial{position:absolute;inset:0;width:100%}
+h1 span{position:relative;display:inline-block}
+h1 span:after{content:'';position:absolute;right:1%;bottom:-.16em;width:100%;height:.15em;border-radius:50%;border-top:.06em solid #e1a34d;transform:rotate(-2deg)}
+.photo{grid-area:photo;position:relative;width:82%;justify-self:center;transform:rotate(3deg);color:var(--leaf)}
+.portrait{border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:-15px 15px 0 #b8dec7}
+.portrait img{height:100%;object-fit:cover}
+.flourish{position:absolute;left:90%;top:-7%;width:27%;pointer-events:none}
 .social{grid-area:links;display:flex;align-self:start;gap:26px}
-.social a{display:flex;align-items:center;gap:10px;color:var(--social)}
-.social img{width:92px;height:auto;border-radius:8px}
+.social a{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.social img{width:76px;height:auto;border-radius:8px}
 .social span{font:600 15px Instrument,Arial,sans-serif}
-.social a:hover span,.social a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.social span,.paths b{text-decoration:underline;text-underline-offset:5px}
+.social a:hover span,.paths a:hover b{text-decoration-thickness:2px}
 
 h2{font-size:clamp(40px,4vw,64px);line-height:1.08;text-wrap:balance}
 #help,.spread{padding-block:clamp(62px,6vw,98px)}
-#help{padding-inline:var(--pad)}
-#help h2{margin-bottom:44px}
+#help{padding:clamp(40px,3.44vw,60px) var(--pad)}
+@media(min-width:761px){#help h2{font-size:clamp(36px,3.36vw,56px);margin-bottom:34px}}
 .paths{display:grid;grid-template-columns:repeat(3,1fr)}
 .paths a{display:flex;flex-direction:column;align-items:start;padding-inline:3vw}
 .paths a:first-child{padding-left:0}
 .paths a:last-child{padding-right:0}
 .paths a+a{border-left:1px solid var(--rule)}
-.paths svg{width:50px;fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round}
+.paths svg{width:43px;fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round}
 h3{font-size:clamp(24px,2.25vw,36px);line-height:1.15;margin:18px 0 10px}
 .paths p{font-size:17px;max-width:34ch}
-.paths b{margin-top:auto;font-weight:600;color:var(--leaf);border-bottom:1px solid transparent}
-.paths a:hover b{border-color:currentColor}
+.paths b{margin-top:auto;font-weight:600;color:var(--leaf)}
+
 #story{grid-template-columns:51% 43%;gap:6%}
 #story figure{position:sticky;top:15vh}
 #story h2{font-size:clamp(36px,3.45vw,56px)}
@@ -109,7 +112,8 @@ details{scroll-margin-top:12vh}
  :root{--pad:5vw}
  nav{gap:16px}
  .social img{width:74px}
- .social{gap:16px}
+ .social{gap:12px}
+ .social a{gap:6px}
  .intro .btn{margin-right:12px;padding-inline:16px}
 }
 @media(max-width:760px){
@@ -121,7 +125,8 @@ details{scroll-margin-top:12vh}
  .hero{grid-template-columns:1fr 43%;grid-template-areas:none;gap:20px 4%;padding-block:30px 38px}
  .intro{display:contents}
  h1{font-size:10.6vw;margin:0}
- .photo{grid-area:1/2}
+ .photo{grid-area:1/2;width:86%}
+ .portrait{border-radius:10px;box-shadow:-7px 7px 0 #b8dec7}
  .intro p,.social{grid-column:1/-1;margin:0;font-size:17px}
  .intro .btn,.intro .line{font-size:14px;justify-self:start;margin:0;gap:6px}
  .intro .btn{padding:11px 14px}
